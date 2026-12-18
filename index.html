@@ -120,9 +120,13 @@ section{scroll-margin-top:20px}
 
 /* before and after */
 .ba{padding:120px 0 60px}
-.ba h2{max-width:18ch}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ba .half{font-size:clamp(34px,4.6vw,58px);line-height:1.04;letter-spacing:-.025em;font-weight:700;max-width:13ch}
+.ba .half+.lede{margin-bottom:0}
+.ba .frame{margin-top:48px}
 .ba .lede{max-width:52ch}
-.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:64px;align-items:start}
+.lede.one-line{max-width:none}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
 .ba figure{margin:0}
 .ba .frame{position:relative}
 .ba .frame img{border-radius:36px;width:100%;aspect-ratio:1/1;object-fit:cover;position:relative;z-index:1;box-shadow:0 30px 60px -35px rgba(29,20,48,.6)}
@@ -130,7 +134,6 @@ section{scroll-margin-top:20px}
 .ba .before .frame{transform:rotate(-2.5deg)}
 .ba .before .frame::before{background:var(--c-red);transform:rotate(-4deg) translate(-12px,10px)}
 .ba .before img{object-position:50% 30%}
-.ba .after{margin-top:48px}
 .ba .after .frame{transform:rotate(2deg)}
 .ba .after .frame::before{background:var(--violet);transform:rotate(4deg) translate(12px,10px)}
 .ba .after img{object-position:50% 62%}
@@ -312,14 +315,16 @@ details p{margin-top:10px;color:var(--ink-2);max-width:62ch}
 
 <section class="ba" aria-labelledby="ba-title">
   <div class="wrap">
-    <h2 id="ba-title">From a wallet that won't close to one handy app</h2>
-    <p class="lede">Every store has a card now. The grocery, the pharmacy, the gym, the pet shop.</p>
+    <h2 id="ba-title" class="sr-only">From a wallet that won't close to one handy app</h2>
     <div class="ba-grid">
       <figure class="before">
+        <p class="half" aria-hidden="true">From a wallet that won't close</p>
+        <p class="lede">Every store has a card now. The grocery, the pharmacy, the gym, the pet shop.</p>
         <div class="frame"><span class="stamp">Before</span><img src="/img/before-wallet.webp" alt="A frustrated man holding a wallet overflowing with loyalty cards" width="800" height="793" loading="lazy"></div>
         <figcaption><strong>The wrong card, in the wrong jacket</strong>Plastic cards, photos of barcodes and a store app for every chain. The line behind you waits while you search.</figcaption>
       </figure>
       <figure class="after">
+        <p class="half" aria-hidden="true">to one handy app</p>
         <div class="frame"><span class="stamp">After</span><img src="/img/after-cardmate.webp" alt="A smiling man holding an iPhone with all his cards in CardMate" width="800" height="920" loading="lazy"></div>
         <figcaption><strong>All of them, two taps away</strong>Scan each card once. After that the right barcode opens in seconds, even with no signal at the back of the store.</figcaption>
       </figure>
@@ -330,7 +335,7 @@ details p{margin-top:10px;color:var(--ink-2);max-width:62ch}
 <section class="screens" id="screens" aria-labelledby="screens-title">
   <div class="wrap">
     <h2 id="screens-title">This is the whole app</h2>
-    <p class="lede">Three screens you will actually use. No feed, no offers, no sign in.</p>
+    <p class="lede one-line">Three screens you will actually use. No feed, no offers, no sign in.</p>
     <div class="phones">
       <figure><div class="phone"><img src="/img/screen-my-cards.jpg" alt="CardMate My cards screen with colored cards in a grid" width="647" height="1400" loading="lazy"></div>
         <figcaption><strong>Your cards</strong>Each card gets a color and an icon, so you find it without reading.</figcaption></figure>
@@ -365,7 +370,7 @@ details p{margin-top:10px;color:var(--ink-2);max-width:62ch}
       <li><strong>From a photo</strong><span>Pick a screenshot of the card that is already on your iPhone.</span></li>
       <li><strong>From another app</strong><span>Bring your cards over in a JSON or CSV file.</span></li>
       <li><strong>By hand</strong><span>Type the number when there is no camera or photo.</span></li>
-      <li><strong>Notes</strong><span>Keep the PIN, member number or renewal date with the card.</span></li>
+      <li><strong>Notes</strong><span>Add a short note to any card.</span></li>
       <li><strong>Smart order</strong><span>Drag cards yourself, or let the ones you use most rise to the top.</span></li>
     </ul>
   </div>
