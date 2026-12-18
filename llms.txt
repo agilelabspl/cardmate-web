@@ -1,0 +1,10 @@
+# CardMate
+
+> CardMate is a digital wallet for loyalty and membership cards on iPhone. Add a card by scanning its barcode or QR code, from a photo or screenshot, from another app's JSON or CSV export, or by typing the number. At checkout, open the card and show the barcode; the screen brightens automatically. Works offline. No account, no ads. Cards stay on the phone; optional backup is an exported file or the user's own iCloud. Home Screen widget for one card. iPhone only.
+
+- App Store: https://apps.apple.com/app/id787144602
+- Website: https://cardmateapp.com/
+
+## Pages
+
+- [CardMate: Loyalty and Membership Card Wallet for iPhone](https://cardmateapp.com/): what the app does, how it works at the register, privacy, FAQ.
