@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7A2FBF">
+<meta name="color-scheme" content="light">
+<title>CardMate: klantenkaarten app voor iPhone</title>
+<meta name="description" content="CardMate bewaart al je klantenkaarten en pasjes in één iPhone-app. Scan een kaart één keer en laat de streepjescode zien bij de kassa. Werkt offline, zonder account en zonder advertenties.">
+<link rel="canonical" href="https://cardmateapp.com/nl/">
+<link rel="alternate" hreflang="en" href="https://cardmateapp.com/">
+<link rel="alternate" hreflang="it" href="https://cardmateapp.com/it/">
+<link rel="alternate" hreflang="nl" href="https://cardmateapp.com/nl/">
+<link rel="alternate" hreflang="x-default" href="https://cardmateapp.com/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CardMate">
+<meta property="og:title" content="CardMate: klantenkaarten app voor iPhone">
+<meta property="og:description" content="Al je klantenkaarten en pasjes in één iPhone-app. Werkt offline, zonder account en zonder advertenties.">
+<meta property="og:url" content="https://cardmateapp.com/nl/">
+<meta property="og:image" content="https://cardmateapp.com/og.png">
+<meta property="og:image:secure_url" content="https://cardmateapp.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CardMate: een digitale portemonnee voor je klantenkaarten en pasjes, op een iPhone">
+<meta property="og:locale" content="nl_NL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CardMate: klantenkaarten app voor iPhone">
+<meta name="twitter:description" content="Al je klantenkaarten en pasjes in één iPhone-app. Werkt offline, zonder account en zonder advertenties.">
+<meta name="twitter:image" content="https://cardmateapp.com/og.png">
+<meta name="twitter:image:alt" content="CardMate: een digitale portemonnee voor je klantenkaarten en pasjes, op een iPhone">
+<meta name="apple-itunes-app" content="app-id=787144602">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script src="/assets/analytics.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Sometype+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"CardMate","alternateName":"CardMate: Loyalty Card Wallet",
+"description":"Klantenkaarten app voor iPhone. Werkt offline, zonder account en zonder advertenties.","inLanguage":"nl",
+"operatingSystem":"iOS","applicationCategory":"LifestyleApplication","url":"https://cardmateapp.com/nl/",
+"downloadUrl":"https://apps.apple.com/app/id787144602","sameAs":["https://apps.apple.com/app/id787144602"],
+"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+:root{
+  --violet:#7A2FBF;
+  --violet-ink:#4A1880;
+  --ink:#1D1430;
+  --ink-2:#4F4563;
+  --paper:#FFFFFF;
+  --lilac:#F3EEFA;
+  --line:#E2D9EE;
+  --scan:#42DAC5;
+  --app:#0B0D10;
+  /* card colors, as the app draws them */
+  --c-blue:#346EDB; --c-pink:#D64AA2; --c-amber:#D99127; --c-peri:#7B86EE; --c-sky:#37A4DB; --c-plum:#9B64D8; --c-red:#E04D63; --c-green:#46A85A;
+  --sans:"Familjen Grotesk",system-ui,sans-serif;
+  --mono:"Sometype Mono",ui-monospace,monospace;
+  --w:1160px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--scan);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+h1,h2,h3{margin:0;line-height:1.04;letter-spacing:-.025em;font-weight:700}
+h2{font-size:clamp(34px,4.6vw,58px)}
+p{margin:0}
+.lede{font-size:20px;color:var(--ink-2);max-width:44ch;margin-top:18px}
+section{scroll-margin-top:20px}
+
+/* header */
+.site-header{background:var(--violet);color:#fff}
+.nav{display:flex;align-items:center;gap:32px;height:76px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;text-decoration:none;letter-spacing:-.01em}
+.brand img{width:36px;height:36px;border-radius:9px}
+.nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:28px;font-size:16px}
+.nav ul a{text-decoration:none;opacity:.88}
+.nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.nav-cta{background:#fff;color:var(--violet-ink);font-weight:700;font-size:16px;text-decoration:none;padding:10px 18px;border-radius:999px}
+.nav-cta:hover{background:var(--lilac)}
+
+/* hero */
+.hero{background:var(--violet);color:#fff;overflow:hidden;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;padding-top:40px;padding-bottom:96px}
+.hero-copy{padding-bottom:0}
+.hero h1{font-size:clamp(46px,6vw,84px);letter-spacing:-.04em;max-width:11ch}
+.hero .lede{color:#EBDDF8;font-size:21px;max-width:36ch}
+.cta-row{display:flex;align-items:center;gap:20px;margin-top:36px;flex-wrap:wrap}
+.badge img{height:56px;width:auto}
+.hero .badge img{height:66px}
+.facts{display:flex;gap:18px;font-weight:600;font-size:16px;flex-wrap:wrap}
+.facts span{display:inline-flex;align-items:center;gap:7px}
+.facts span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--scan)}
+
+.shot{position:relative;width:min(440px,100%);margin:0 auto 0 auto;aspect-ratio:4/5}
+.shot .plate{position:absolute;inset:0;border-radius:40px}
+.shot .p1{background:var(--c-amber);transform:rotate(7deg) translate(18px,-6px)}
+.shot .p2{background:var(--c-pink);transform:rotate(3deg) translate(8px,-2px)}
+.shot .photo{position:absolute;inset:0;border-radius:40px;overflow:hidden;box-shadow:0 40px 70px -35px rgba(25,5,55,.8)}
+.shot .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.shot .live{position:absolute;left:-64px;bottom:44px;width:250px;border-radius:24px;transform:rotate(-7deg);
+  box-shadow:0 30px 50px -20px rgba(20,5,45,.75),0 0 0 6px rgba(255,255,255,.95)}
+.shot .live img{border-radius:20px;width:100%}
+.shot .tag{position:absolute;left:-40px;bottom:-10px;background:#fff;color:var(--ink);font-weight:600;font-size:14px;padding:7px 12px;border-radius:999px;transform:rotate(-7deg);box-shadow:0 10px 20px -10px rgba(20,5,45,.6)}
+.points{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px;font-size:19px;font-weight:600}
+.points li{display:flex;align-items:center;gap:12px}
+.points li::before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:var(--scan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z' fill='%23062f2a'/%3E%3C/svg%3E") center/16px no-repeat}
+@media (prefers-reduced-motion:no-preference){
+  .shot .live{animation:slidein .9s .25s cubic-bezier(.2,.9,.25,1) both}
+  @keyframes slidein{from{opacity:0;translate:-40px 30px;rotate:-8deg}}
+}
+
+/* phone frame */
+.phone{background:var(--app);border-radius:48px;padding:10px;box-shadow:0 40px 70px -30px rgba(25,5,55,.65),inset 0 0 0 1.5px #2a2f36}
+.phone img{border-radius:39px;width:100%}
+
+/* before and after */
+.ba{padding:120px 0 60px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ba .half{font-size:clamp(34px,4.6vw,58px);line-height:1.04;letter-spacing:-.025em;font-weight:700;max-width:13ch}
+.ba .half+.lede{margin-bottom:0}
+.ba .frame{margin-top:48px}
+.ba .lede{max-width:52ch}
+.lede.one-line{max-width:none}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.ba figure{margin:0}
+.ba .frame{position:relative}
+.ba .frame img{border-radius:36px;width:100%;aspect-ratio:1/1;object-fit:cover;position:relative;z-index:1;box-shadow:0 30px 60px -35px rgba(29,20,48,.6)}
+.ba .frame::before{content:"";position:absolute;inset:0;border-radius:36px;z-index:0}
+.ba .before .frame{transform:rotate(-2.5deg)}
+.ba .before .frame::before{background:var(--c-red);transform:rotate(-4deg) translate(-12px,10px)}
+.ba .before img{object-position:50% 30%}
+.ba .after .frame{transform:rotate(2deg)}
+.ba .after .frame::before{background:var(--violet);transform:rotate(4deg) translate(12px,10px)}
+.ba .after img{object-position:50% 62%}
+.ba .stamp{position:absolute;z-index:2;top:22px;left:22px;background:#fff;color:var(--ink);font-weight:700;font-size:15px;padding:7px 14px;border-radius:999px;box-shadow:0 8px 18px -8px rgba(0,0,0,.45)}
+.ba figcaption{margin-top:30px;font-size:19px;color:var(--ink-2);max-width:40ch}
+.ba figcaption strong{display:block;color:var(--ink);font-size:24px;letter-spacing:-.015em;margin-bottom:6px}
+
+/* screens */
+.screens{padding:100px 0 110px}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:64px;align-items:start}
+.phones figure{margin:0}
+.phones .phone{max-width:290px;margin:0 auto}
+.phones .mid{margin-top:-36px}
+.phones figcaption{max-width:290px;margin:24px auto 0;color:var(--ink-2)}
+.phones figcaption strong{display:block;color:var(--ink);font-size:22px;margin-bottom:4px;letter-spacing:-.01em}
+
+/* checkout steps */
+.register{background:var(--lilac);padding:110px 0}
+.steps{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.steps li{padding:24px 32px 0 0}
+.steps li+li{padding-left:32px;border-left:1px solid var(--line)}
+.steps .n{display:block;font-size:72px;line-height:1;font-weight:700;color:var(--violet);letter-spacing:-.04em}
+.steps h3{font-size:25px;margin:16px 0 8px}
+.steps p{color:var(--ink-2)}
+
+/* add a card */
+.add{background:var(--ink);color:#fff;padding:110px 0}
+.add .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+.add .lede{color:#CFC4E0}
+.add .phone{max-width:280px;margin-top:44px}
+.ways{list-style:none;margin:0;padding:0}
+.ways li{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.ways li:first-child{border-top:1px solid rgba(255,255,255,.14)}
+.ways strong{font-size:20px;font-weight:600}
+.ways span{color:#CFC4E0}
+
+/* kinds of cards */
+.kinds{padding:110px 0}
+.kind-list{list-style:none;padding:0;margin:48px 0 0;display:flex;flex-wrap:wrap;gap:12px}
+.kind-list li{display:inline-flex;align-items:center;padding:12px 20px;border-radius:16px;font-weight:600;font-size:18px;color:#fff}
+.kind-list li i{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-style:normal;font-size:15px}
+
+/* privacy */
+.nots{padding:20px 0 110px}
+.nots .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;padding-top:56px;background:linear-gradient(var(--ink),var(--ink)) 28px 0/calc(100% - 56px) 2px no-repeat}
+.nots h2{position:sticky;top:32px;align-self:start}
+.nots dl{margin:0}
+.nots dt{font-size:clamp(26px,2.8vw,34px);font-weight:700;letter-spacing:-.02em;padding-top:24px;border-top:1px solid var(--line)}
+.nots dt:first-child{border-top:0;padding-top:0}
+.nots dd{margin:8px 0 24px;color:var(--ink-2);max-width:48ch}
+
+/* receipt */
+.numbers{background:var(--lilac);padding:110px 0}
+.numbers .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.receipt{background:#fff;font-family:var(--mono);font-size:15px;color:#2b2533;max-width:400px;padding:30px 30px 40px;position:relative;
+  box-shadow:0 30px 50px -30px rgba(29,20,48,.45);transform:rotate(1.2deg);justify-self:center;width:100%}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;
+  background:linear-gradient(-45deg,transparent 8px,#fff 0) 0 0/16px 12px repeat-x,linear-gradient(45deg,transparent 8px,#fff 0) 0 0/16px 12px repeat-x}
+.receipt .r-head{text-align:center;border-bottom:1px dashed #b9b0c6;padding-bottom:14px;margin-bottom:12px}
+.receipt .r-head b{display:block;font-size:18px;letter-spacing:.06em}
+.receipt ul{list-style:none;margin:0;padding:0}
+.receipt li{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.receipt li span:last-child{font-weight:600;text-align:right}
+.receipt .total{border-top:1px dashed #b9b0c6;margin-top:10px;padding-top:12px;font-weight:600}
+.receipt .thanks{text-align:center;margin-top:18px;color:#6f6680}
+
+/* faq */
+.faq{padding:110px 0}
+.faq .wrap{max-width:820px}
+.faq-list{margin-top:36px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{font-weight:600;font-size:21px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;color:var(--violet);font-size:28px;line-height:.9}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:10px;color:var(--ink-2);max-width:62ch}
+.todo{background:#FFF3A8;padding:0 5px;border-radius:3px;color:var(--ink)}
+
+/* final cta */
+.final{background:var(--violet);color:#fff;padding:110px 0 120px}
+.final .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.final h2{font-size:clamp(40px,5.6vw,72px);max-width:12ch}
+.final .lede{color:#EBDDF8}
+.qr{background:#fff;border-radius:28px;padding:26px;display:flex;gap:22px;align-items:center;color:var(--ink);max-width:400px;justify-self:end}
+.qr img{width:132px;height:132px;flex:none}
+.qr p{font-size:16px;color:var(--ink-2)}
+.qr p strong{display:block;color:var(--ink);font-size:19px;margin-bottom:4px}
+
+/* footer (structure as on focusreps.app) */
+.site-footer{background:var(--ink);color:#D8CFE6;padding:72px 0 36px;font-size:16px}
+.footer-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.footer-cols h3{font-size:15px;color:#fff;font-weight:600;letter-spacing:0;margin-bottom:14px}
+.footer-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.footer-cols a{text-decoration:none}
+.footer-cols a:hover{text-decoration:underline;text-underline-offset:4px;color:#fff}
+.soon{opacity:.55}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);flex-wrap:wrap;gap:12px}
+.footer-bottom .brand{color:#fff;font-size:18px}
+.footer-bottom .brand img{width:28px;height:28px;border-radius:7px}
+.footer-legal{margin-top:18px;font-size:13px;color:#9C91AE;max-width:90ch}
+
+/* consent banner */
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:560px;margin:0 auto;background:var(--ink);color:#fff;border-radius:20px;padding:18px 20px;
+  display:flex;gap:16px;align-items:center;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);font-size:15px;line-height:1.45}
+.consent p{flex:1}
+.consent-btns{display:flex;gap:8px;flex:none}
+.consent button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
+.consent button[data-v=denied]{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.consent button[data-v=granted]{background:#fff;color:var(--violet-ink)}
+.linkbtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.linkbtn:hover{text-decoration:underline;text-underline-offset:4px;color:#fff}
+@media (max-width:560px){.consent{flex-direction:column;align-items:stretch}.consent-btns button{flex:1}}
+
+@media (max-width:900px){
+  .nav ul{display:none}
+  .nav-cta{margin-left:auto}
+  .hero-grid,.ba-grid,.add .wrap,.nots .wrap,.numbers .wrap,.final .wrap{grid-template-columns:1fr;gap:40px}
+  .hero-grid>*,.ba-grid>*,.add .wrap>*,.nots .wrap>*,.numbers .wrap>*,.final .wrap>*{min-width:0}
+  .hero-copy{padding-bottom:0}
+  .hero-grid{padding-bottom:72px;gap:48px}
+  .shot{width:min(320px,86%);margin-right:4%}
+  .shot .live{width:170px;left:-36px;bottom:30px;border-radius:16px;box-shadow:0 20px 40px -18px rgba(20,5,45,.75),0 0 0 4px rgba(255,255,255,.95)}
+  .shot .live img{border-radius:13px}
+  .shot .tag{left:-20px;font-size:13px}
+  .ba{padding-top:88px}
+  .ba-grid{gap:56px}
+  .ba .after{margin-top:0}
+  .phones{grid-template-columns:1fr;gap:56px}
+  .phones .mid{margin-top:0}
+  .phones .phone{max-width:250px}
+  .steps{grid-template-columns:1fr}
+  .steps li,.steps li+li{padding:24px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .ways li{grid-template-columns:1fr;gap:4px}
+  .nots h2{position:static}
+  .qr{justify-self:start}
+  .footer-cols{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Naar de inhoud</a>
+
+<header class="site-header">
+  <nav class="nav wrap" aria-label="Primary">
+    <a class="brand" href="/nl/" aria-label="CardMate, startpagina"><img src="/img/icon-96.png" alt="" width="36" height="36">CardMate</a>
+    <ul>
+      <li><a href="#screens">De app</a></li>
+      <li><a href="#how">Zo werkt het</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#faq">Vragen</a></li>
+    </ul>
+    <a class="nav-cta" href="https://apps.apple.com/app/id787144602?ct=web_nl_nav" data-place="nl_nav">Download de app</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title">Al je klantenkaarten in één app</h1>
+      <p class="lede">Niet in je foto's. Niet in vijf supermarktapps. CardMate bewaart elke klantenkaart en ledenpas in één handige iPhone-app.</p>
+      <ul class="points">
+        <li>Opent in twee tikken, zonder inloggen</li>
+        <li>Werkt ook zonder bereik</li>
+        <li>Je kaarten blijven op je telefoon</li>
+      </ul>
+      <div class="cta-row">
+        <a class="badge" href="https://apps.apple.com/app/id787144602?ct=web_nl_hero" data-place="nl_hero" aria-label="Download CardMate in de App Store"><img src="/img/appstore-badge.webp" alt="Download in de App Store" width="223" height="66"></a>
+      </div>
+    </div>
+    <div class="shot">
+      <span class="plate p1" aria-hidden="true"></span><span class="plate p2" aria-hidden="true"></span>
+      <div class="photo"><img src="/img/checkout-woman.webp" alt="Een vrouw laat de streepjescode van een klantenkaart zien op haar telefoon bij de kassa van een café" width="900" height="1267" fetchpriority="high"></div>
+      <div class="live"><img src="/img/card-barcode.webp" alt="Een kaart in CardMate met een grote streepjescode en het kaartnummer" width="640" height="565"></div>
+      <span class="tag" aria-hidden="true">Echt scherm uit CardMate</span>
+    </div>
+  </div>
+</section>
+
+<section class="ba" aria-labelledby="ba-title">
+  <div class="wrap">
+    <h2 id="ba-title" class="sr-only">Van een portemonnee die niet dicht kan naar één handige app</h2>
+    <div class="ba-grid">
+      <figure class="before">
+        <p class="half" aria-hidden="true">Van een portemonnee die niet dicht kan</p>
+        <p class="lede">Elke winkel heeft tegenwoordig een kaart. De supermarkt, de drogist, de sportschool, de dierenwinkel.</p>
+        <div class="frame"><span class="stamp">Voor</span><img src="/img/before-wallet.webp" alt="Een gefrustreerde man met een portemonnee vol klantenkaarten" width="800" height="793" loading="lazy"></div>
+        <figcaption><strong>De verkeerde kaart, in de verkeerde jas</strong>Plastic kaarten, foto's van streepjescodes en een app voor elke winkelketen. De rij achter je wacht terwijl je zoekt.</figcaption>
+      </figure>
+      <figure class="after">
+        <p class="half" aria-hidden="true">naar één handige app</p>
+        <p class="lede">Nu heb je al die kaarten altijd bij de hand, in één app op je iPhone.</p>
+        <div class="frame"><span class="stamp">Na</span><img src="/img/after-cardmate.webp" alt="Een lachende man met een iPhone met al zijn kaarten in CardMate" width="800" height="920" loading="lazy"></div>
+        <figcaption><strong>Allemaal, twee tikken verderop</strong>Scan elke kaart één keer. Daarna opent de juiste streepjescode in een paar seconden, ook zonder bereik achter in de winkel.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="screens" id="screens" aria-labelledby="screens-title">
+  <div class="wrap">
+    <h2 id="screens-title">Dit is de hele app</h2>
+    <p class="lede one-line">Drie schermen die je echt gebruikt. Geen feed, geen aanbiedingen, geen account.</p>
+    <div class="phones">
+      <figure><div class="phone"><img src="/img/screen-my-cards.jpg" alt="Het scherm Mijn kaarten in CardMate met gekleurde kaarten in een raster" width="647" height="1400" loading="lazy"></div>
+        <figcaption><strong>Je kaarten</strong>Elke kaart krijgt een kleur en een icoon, zodat je hem vindt zonder te lezen.</figcaption></figure>
+      <figure class="mid"><div class="phone"><img src="/img/screen-card-barcode.jpg" alt="Een geopende kaart in CardMate met een grote streepjescode en het kaartnummer" width="647" height="1400" loading="lazy"></div>
+        <figcaption><strong>Bij de kassa</strong>De streepjescode opent groot en het scherm wordt helderder, zodat de scanner hem in één keer leest.</figcaption></figure>
+      <figure><div class="phone"><img src="/img/screen-widget.jpg" alt="CardMate-widget op het beginscherm van de iPhone met een streepjescode" width="647" height="1400" loading="lazy"></div>
+        <figcaption><strong>Op je beginscherm</strong>Zet je meest gebruikte kaart in een widget en laat hem zien zonder de app te openen.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="register" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title">Bij de kassa ben je klaar in drie tikken</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><h3>Open CardMate</h3><p>Je kaarten staan er al. Geen inloggen, geen laden.</p></li>
+      <li><span class="n">2</span><h3>Tik op de winkel</h3><p>De streepjescode opent over de volle breedte en het scherm wordt vanzelf helderder.</p></li>
+      <li><span class="n">3</span><h3>Laat het scherm zien</h3><p>De kassamedewerker scant hem net als de plastic kaart. Je punten komen waar ze altijd kwamen.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="add" aria-labelledby="add-title">
+  <div class="wrap">
+    <div>
+      <h2 id="add-title">Voeg een kaart toe zoals jij wilt</h2>
+      <p class="lede">Vier manieren. Daarna een naam, een icoon en een kleur, zodat je hem snel terugvindt.</p>
+      <div class="phone"><img src="/img/screen-add-card.jpg" alt="CardMate-scherm met vier manieren om een kaart toe te voegen" width="647" height="1400" loading="lazy"></div>
+    </div>
+    <ul class="ways">
+      <li><strong>Scannen</strong><span>Richt de camera op de streepjescode of QR-code op de kaart.</span></li>
+      <li><strong>Uit een foto</strong><span>Kies een screenshot van de kaart die al op je iPhone staat.</span></li>
+      <li><strong>Uit een andere app</strong><span>Zet je kaarten over met een JSON- of CSV-bestand.</span></li>
+      <li><strong>Met de hand</strong><span>Typ het nummer als je geen camera of foto hebt.</span></li>
+      <li><strong>Notities</strong><span>Voeg een korte notitie toe aan elke kaart.</span></li>
+      <li><strong>Slimme volgorde</strong><span>Sleep kaarten zelf, of laat de kaarten die je het vaakst gebruikt bovenaan komen.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="kinds" aria-labelledby="kinds-title">
+  <div class="wrap">
+    <h2 id="kinds-title">Elke kaart met een streepjescode of QR-code</h2>
+    <p class="lede">Als een kassa of balie hem scant, kan CardMate hem bewaren.</p>
+    <ul class="kind-list">
+      <li style="background:var(--c-green)">Supermarkten</li>
+      <li style="background:var(--c-red)">Drogisterijen</li>
+      <li style="background:var(--c-blue)">Sportscholen</li>
+      <li style="background:var(--c-plum)">Bibliotheken</li>
+      <li style="background:var(--c-amber)">Groothandels</li>
+      <li style="background:var(--c-sky)">Tankstations</li>
+      <li style="background:var(--c-pink)">Beauty en mode</li>
+      <li style="background:var(--c-peri)">Dierenwinkels</li>
+      <li style="background:var(--ink-2)">Koffiezaken</li>
+      <li style="background:var(--violet)">Musea en clubs</li>
+    </ul>
+  </div>
+</section>
+
+<section class="nots" id="privacy" aria-labelledby="privacy-title">
+  <div class="wrap">
+    <h2 id="privacy-title">Wat CardMate niet doet</h2>
+    <dl>
+      <dt>Je laten registreren</dt><dd>Er is geen account. Open de app en voeg je eerste kaart toe.</dd>
+      <dt>Internet nodig hebben</dt><dd>Kaarten staan op je iPhone, dus ze openen ook in een kelder zonder bereik.</dd>
+      <dt>Advertenties tonen</dt><dd>Geen banners, geen aanbiedingen, niets tussen jou en je streepjescode.</dd>
+      <dt>Camerabeelden bewaren</dt><dd>De camera werkt alleen tijdens het scannen. Het beeld wordt niet opgeslagen of verstuurd.</dd>
+      <dt>Je kaarten uploaden</dt><dd>Ze blijven op je telefoon. Voor een back-up exporteer je een bestand of zet je een kopie aan in je eigen iCloud.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="numbers" aria-labelledby="numbers-title">
+  <div class="wrap">
+    <div>
+      <h2 id="numbers-title">Alles op een rij</h2>
+      <p class="lede">Wat je krijgt, en waar je niet mee betaalt.</p>
+    </div>
+    <div class="receipt" role="group" aria-label="CardMate in cijfers">
+      <div class="r-head"><b>CARDMATE</b>Klantenkaarten op je iPhone</div>
+      <ul>
+        <li><span>Manieren om een kaart toe te voegen</span><span>4</span></li>
+        <li><span>Iconen</span><span>34</span></li>
+        <li><span>Kleuren</span><span>15</span></li>
+        <li><span>Streepjescodes en QR-codes</span><span>ja</span></li>
+        <li><span>Widget op beginscherm</span><span>ja</span></li>
+        <li><span>Internet bij de kassa</span><span>niet nodig</span></li>
+        <li><span>Account</span><span>geen</span></li>
+        <li><span>Advertenties</span><span>0</span></li>
+      </ul>
+      <ul class="total"><li><span>Kaartgegevens geüpload</span><span>0</span></li></ul>
+      <p class="thanks">Bedankt. Laat het plastic thuis.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h2 id="faq-title">Veelgestelde vragen</h2>
+    <div class="faq-list">
+      <details><summary>Is CardMate gratis?</summary><p>CardMate is gratis te downloaden in de App Store.</p></details>
+      <details><summary>Kan de scanner in de winkel mijn telefoon lezen?</summary><p>CardMate toont dezelfde code als je plastic kaart. Een gescande kaart houdt het originele formaat van de streepjescode of QR-code, en het scherm wordt helderder zolang de kaart open is.</p></details>
+      <details><summary>Werkt het zonder internet?</summary><p>Ja. Je kaarten staan op je iPhone en openen zonder verbinding.</p></details>
+      <details><summary>Kan ik ook ledenpassen bewaren, niet alleen winkelkaarten?</summary><p>Ja. Sportschool, bibliotheek, club of elke andere pas met een streepjescode of QR-code werkt op dezelfde manier.</p></details>
+      <details><summary>Is er een widget?</summary><p>Ja. Kies één kaart voor de widget op je beginscherm, in middelgroot formaat of groter.</p></details>
+      <details><summary>Kan ik mijn kaarten overzetten uit een andere app?</summary><p>Ja, als die app een JSON- of CSV-bestand kan exporteren. Je kunt ook een kaart toevoegen vanuit een screenshot.</p></details>
+      <details><summary>Heb ik een account nodig?</summary><p>Nee. Geen registratie en geen inloggen.</p></details>
+      <details><summary>Wat gebeurt er als ik een nieuwe iPhone krijg?</summary><p>Exporteer je kaarten naar een bestand, of zet de optionele kopie in je eigen iCloud aan, en zet ze terug op je nieuwe telefoon.</p></details>
+      <details><summary>Is de app in het Nederlands?</summary><p>Ja. CardMate is beschikbaar in het Nederlands en past zich automatisch aan de taal van je iPhone aan.</p></details>
+      <details><summary>Is er een Android-versie?</summary><p>Nee. CardMate is alleen voor iPhone.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="download" aria-labelledby="dl-title">
+  <div class="wrap">
+    <div>
+      <h2 id="dl-title">Laat het plastic thuis</h2>
+      <p class="lede">CardMate is gratis in de App Store voor iPhone.</p>
+      <div class="cta-row"><a class="badge" href="https://apps.apple.com/app/id787144602?ct=web_nl_final" data-place="nl_final" aria-label="Download CardMate in de App Store"><img src="/img/appstore-badge.webp" alt="Download in de App Store" width="189" height="56"></a></div>
+    </div>
+    <div class="qr"><img src="/img/appstore-qr.svg" alt="QR-code die CardMate opent in de App Store" width="132" height="132">
+      <p><strong>Op een computer?</strong>Richt de camera van je iPhone op de code om CardMate in de App Store te openen.</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <nav aria-labelledby="ft-app">
+        <h3 id="ft-app">De app</h3>
+        <ul>
+          <li><a href="#screens">In de app</a></li>
+          <li><a href="#how">Zo werkt het</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#faq">Vragen</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="ft-cards">
+        <h3 id="ft-cards">Kaarten die je kunt bewaren</h3>
+        <ul>
+          <li class="soon">Sportschoolpassen</li>
+          <li class="soon">Bibliotheekpassen</li>
+          <li class="soon">Drogisterijkaarten</li>
+          <li class="soon">Supermarktkaarten</li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="ft-lang">
+        <h3 id="ft-lang">Taal</h3>
+        <ul>
+          <li><a href="/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/it/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="/nl/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="ft-cm">
+        <h3 id="ft-cm">CardMate</h3>
+        <ul>
+          <li><a href="https://apps.apple.com/app/id787144602?ct=web_nl_footer" data-place="nl_footer">Download de iPhone-app</a></li>
+          <li><a href="https://agilelabs.pl/apps/privacy_policy" rel="noopener">Privacybeleid</a></li>
+          <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">Gebruiksvoorwaarden</a></li>
+          <li>Contact: pomoc@agilelabs.pl</li>
+          <li><button type="button" class="linkbtn" data-consent-open>Cookie-instellingen</button></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <a class="brand" href="/nl/" aria-label="CardMate, startpagina"><img src="/img/icon-96.png" alt="" width="28" height="28">CardMate</a>
+      <p>&copy; 2026 CardMate. Alle rechten voorbehouden.</p>
+    </div>
+    <p class="footer-legal">Apple, het Apple-logo, iPhone en App Store zijn handelsmerken van Apple Inc., geregistreerd in de VS en andere landen. CardMate is niet gelieerd aan Apple Inc. Alle andere product- en merknamen zijn eigendom van hun respectieve eigenaars.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -42,7 +42,7 @@
       autocapture: true,
       disable_session_recording: true
     });
-    window.posthog.register({ source: 'web.cardmate' });
+    window.posthog.register({ source: 'web.cardmate', page_lang: document.documentElement.lang || 'en' });
     var refHost = '';
     try { if (document.referrer) refHost = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) {}
     capture('pageview', { channel: channelOf(refHost), referrer_host: refHost || null, path: location.pathname });
@@ -66,9 +66,15 @@
     if (document.querySelector('.consent')) return;
     var b = document.createElement('div');
     b.className = 'consent'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Cookie consent');
-    b.innerHTML = '<p>We use analytics cookies (PostHog, EU servers) to see which parts of this page people read. No ads, no selling data. OK?</p>' +
-      '<div class="consent-btns"><button type="button" data-v="denied">Decline</button>' +
-      '<button type="button" data-v="granted">Accept</button></div>';
+    var L10N = {
+      en: ['We use analytics cookies (PostHog, EU servers) to see which parts of this page people read. No ads, no selling data. OK?', 'Decline', 'Accept'],
+      it: ['Usiamo cookie di analisi (PostHog, server UE) per capire quali parti di questa pagina vengono lette. Niente pubblicità, nessuna vendita di dati. Va bene?', 'Rifiuta', 'Accetta'],
+      nl: ['We gebruiken analytische cookies (PostHog, servers in de EU) om te zien welke delen van deze pagina gelezen worden. Geen advertenties, geen verkoop van gegevens. Goed?', 'Weigeren', 'Accepteren']
+    };
+    var T = L10N[document.documentElement.lang] || L10N.en;
+    b.innerHTML = '<p>' + T[0] + '</p>' +
+      '<div class="consent-btns"><button type="button" data-v="denied">' + T[1] + '</button>' +
+      '<button type="button" data-v="granted">' + T[2] + '</button></div>';
     b.addEventListener('click', function (ev) {
       var v = ev.target.getAttribute && ev.target.getAttribute('data-v');
       if (!v) return;

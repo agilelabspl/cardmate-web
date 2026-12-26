@@ -1,4 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://cardmateapp.com/</loc><lastmod>2026-12-18</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://cardmateapp.com/</loc><lastmod>2026-12-26</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://cardmateapp.com/"/>
+  <xhtml:link rel="alternate" hreflang="it" href="https://cardmateapp.com/it/"/>
+  <xhtml:link rel="alternate" hreflang="nl" href="https://cardmateapp.com/nl/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://cardmateapp.com/"/>
+</url>
+<url><loc>https://cardmateapp.com/it/</loc><lastmod>2026-12-26</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://cardmateapp.com/"/>
+  <xhtml:link rel="alternate" hreflang="it" href="https://cardmateapp.com/it/"/>
+  <xhtml:link rel="alternate" hreflang="nl" href="https://cardmateapp.com/nl/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://cardmateapp.com/"/>
+</url>
+<url><loc>https://cardmateapp.com/nl/</loc><lastmod>2026-12-26</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://cardmateapp.com/"/>
+  <xhtml:link rel="alternate" hreflang="it" href="https://cardmateapp.com/it/"/>
+  <xhtml:link rel="alternate" hreflang="nl" href="https://cardmateapp.com/nl/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://cardmateapp.com/"/>
+</url>
 </urlset>
